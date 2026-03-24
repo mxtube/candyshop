@@ -1,0 +1,52 @@
+[project]
+name = "candyshop"
+version = "0.1.0"
+description = "09 ITSB - CandyShop"
+
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+
+dependencies = [
+    "alembic>=1.18.4",
+    "asyncpg>=0.31.0",
+    "fastapi>=0.135.2",
+    "greenlet>=3.3.2",
+    "pydantic>=2.12.5",
+    "pydantic-settings>=2.13.1",
+    "sqlalchemy>=2.0.48",
+    "uvicorn>=0.42.0",
+]
+
+[dependency-groups]
+dev = [
+    "black>=26.3.1",
+    "datamodel-code-generator>=0.55.0",
+    "flake8>=7.3.0",
+    "isort>=8.0.1",
+]
+
+tests = [
+    "pytest>=9.0.2",
+]
+
+[tool.alembic]
+script_location = "%(here)s/database"
+file_template = "%%(rev)s_%%(slug)s"
+
+prepend_sys_path = ["src",  "app"]
+version_locations = ["%(here)s/database/migrations"]
+
+[[tool.alembic.post_write_hooks]]
+name = "black"
+type = "console_scripts"
+entrypoint = "black"
+options = "-l 120 REVISION_SCRIPT_FILENAME"
+
+
+[tool.black]
+line-length = 120
+skip-string-normalization = true
+
+
+[tool.isort]
+profile = "black"

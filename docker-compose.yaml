@@ -1,0 +1,22 @@
+services:
+
+  db:
+    container_name: database
+    image: postgres:16-alpine
+    env_file:
+      - .pg.env
+    ports:
+      - "5432:5432"
+
+  migrations:
+    container_name: migrations
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: migrations
+    depends_on:
+      db:
+        condition: service_started
+    env_file:
+      - .env
+      - .pg.env
