@@ -28,4 +28,4 @@ WORKDIR /code
 COPY alembic.ini .
 COPY database database
 
-CMD ["alembic", "upgrade", "head"]
+CMD ["uv", "run", "alembic", "upgrade", "head"]

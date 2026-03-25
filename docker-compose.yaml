@@ -20,3 +20,5 @@ services:
     env_file:
       - .env
       - .pg.env
+    environment:
+      - POSTGRES_HOST=db
