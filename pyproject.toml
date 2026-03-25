@@ -23,6 +23,7 @@ dev = [
     "datamodel-code-generator>=0.55.0",
     "flake8>=7.3.0",
     "isort>=8.0.1",
+    "pre-commit>=4.5.1",
 ]
 
 tests = [
@@ -32,7 +33,6 @@ tests = [
 [tool.alembic]
 script_location = "%(here)s/database"
 file_template = "%%(rev)s_%%(slug)s"
-
 prepend_sys_path = ["src",  "app"]
 version_locations = ["%(here)s/database/migrations"]
 
@@ -42,11 +42,27 @@ type = "console_scripts"
 entrypoint = "black"
 options = "-l 120 REVISION_SCRIPT_FILENAME"
 
-
 [tool.black]
 line-length = 120
+target-version = ["py311"]
 skip-string-normalization = true
-
+extend-exclude = '''
+/\.venv/
+|/venv/
+|/snapshots/
+|/snap_test_.*\.py$
+'''
 
 [tool.isort]
 profile = "black"
+
+[tool.datamodel-codegen]
+input_file_type = "openapi"
+input = "src/api/schemas.yaml"
+target_python_version = "3.11"
+strict_nullable = true
+use_subclass_enum = true
+openapi-scopes = ["schemas", "requestbodies"]
+output = "src/api/schemas.py"
+output-model-type = "pydantic_v2.BaseModel"
+formatters = ["black", "isort"]

@@ -1,0 +1,53 @@
+openapi: 3.1.1
+info:
+  title: CandyShop
+  description: CandyShop
+  version: 0.0.1
+paths:
+  /ping:
+    get:
+      responses:
+        '200':
+          description: "null"
+components:
+  schemas:
+    ResponseError:
+      type: object
+      description: Error
+      required:
+        - http_code
+        - http_message
+      properties:
+        http_code:
+          type: integer
+          description: "HTTP code"
+          example: 200
+        http_message:
+          type: string
+          description: "Error message"
+          example: "Not Found"
+        more_information:
+          type: string
+          description: "Additional message"
+          example: "Object id=0 not found"
+      additionalProperties: false
+  responses:
+    Forbidden:
+      description: "403 Access Forbidden"
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ResponseError'
+    NotFound:
+      description: "404 Not found"
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ResponseError'
+    Success:
+      description: "200 Success"
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ResponseError'
+
