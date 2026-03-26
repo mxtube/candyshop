@@ -4,7 +4,7 @@ ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
     UV_HTTP_TIMEOUT=45 \
     UV_HTTP_RETRIES=5 \
     PATH="/opt/venv/bin:$PATH" \
-    PYTHON_PATH=/code/app
+    PYTHONPATH=/code/app
 
 WORKDIR /code
 
@@ -19,7 +19,7 @@ COPY src app
 FROM base AS prod
 
 WORKDIR /code/app
-CMD ["uv", "run", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 
 
 FROM base AS migrations
@@ -28,4 +28,4 @@ WORKDIR /code
 COPY alembic.ini .
 COPY database database
 
-CMD ["uv", "run", "alembic", "upgrade", "head"]
+CMD ["alembic", "upgrade", "head"]

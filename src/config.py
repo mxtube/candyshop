@@ -19,6 +19,10 @@ class AppSettings(BaseSettings):
 
     DB_ECHO: bool = False
 
+    ACCESS_TOKEN_LIFETIME_SECONDS: int = 600
+    REFRESH_TOKEN_LIFETIME_SECONDS: int = 86400
+    ALGORITHM: str = 'ES256'
+
     @computed_field()
     @property
     def postgres_dsn(self) -> PostgresDsn:
