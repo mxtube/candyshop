@@ -17,6 +17,7 @@ dependencies = [
     "uvicorn>=0.42.0",
     "argon2-cffi>=25.1.0",
     "structlog>=25.5.0",
+    "pyjwt>=2.12.1",
 ]
 
 [dependency-groups]
@@ -26,16 +27,19 @@ dev = [
     "flake8>=7.3.0",
     "isort>=8.0.1",
     "pre-commit>=4.5.1",
+    "rust-just>=1.48.0",
 ]
 
 tests = [
+    "httpx>=0.28.1",
     "pytest>=9.0.2",
+    "pytest-asyncio>=1.3.0",
 ]
 
 [tool.alembic]
 script_location = "%(here)s/database"
 file_template = "%%(rev)s_%%(slug)s"
-prepend_sys_path = ["src",  "app"]
+prepend_sys_path = ["src", "app"]
 version_locations = ["%(here)s/database/migrations"]
 
 [[tool.alembic.post_write_hooks]]
@@ -64,6 +68,8 @@ input = "src/api/schemas.yaml"
 target_python_version = "3.11"
 strict_nullable = true
 use_subclass_enum = true
+use-schema-description = true
+extra-fields = "forbid"
 openapi-scopes = ["schemas", "requestbodies"]
 output = "src/api/schemas.py"
 output-model-type = "pydantic_v2.BaseModel"

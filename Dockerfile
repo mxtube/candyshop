@@ -22,6 +22,14 @@ WORKDIR /code/app
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 
 
+FROM base AS test
+
+WORKDIR /code
+RUN uv sync --frozen --group tests
+
+CMD ["pytest", "-v", "-rf", "app/tests"]
+
+
 FROM base AS migrations
 
 WORKDIR /code
