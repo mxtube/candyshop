@@ -19,6 +19,8 @@ class AppSettings(BaseSettings):
 
     DB_ECHO: bool = False
 
+    JWT_PRIVATE_KEY: str
+    JWT_PUBLIC_KEY: str
     ACCESS_TOKEN_LIFETIME_SECONDS: int = 600
     REFRESH_TOKEN_LIFETIME_SECONDS: int = 86400
     ALGORITHM: str = 'ES256'
