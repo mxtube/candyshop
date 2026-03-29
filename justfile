@@ -13,6 +13,7 @@ db service="db":
 
 compose:
     @echo 'Compose Runner'
+    just clean
     {{ compose }} up --build
 
 clean:

@@ -1,53 +1,229 @@
-openapi: 3.1.1
+openapi: 3.0.3
 info:
   title: CandyShop
-  description: CandyShop
-  version: 0.0.1
+  description: WorldSkills Russia 09 ITSB - Task API
+  version: 0.1.0
+servers:
+  - url: http://localhost:8000/api/v1
+    description: Local development
 paths:
-  /ping:
-    get:
+  /users/signin:
+    post:
+      operationId: SignIn
+      summary: Login
+      description: Авторизация пользователя
+      tags: ["Auth"]
+      requestBody:
+        $ref: "#/components/requestBodies/AuthRequest"
       responses:
-        '200':
-          description: "null"
+        "200":
+          description: Access and refresh token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TokenResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /users/signup:
+    post:
+      operationId: SignUp
+      summary: Register new user
+      description: Регистрация нового пользователя
+      tags: ["Auth"]
+      requestBody:
+        $ref: "#/components/requestBodies/SignUpRequest"
+      responses:
+        "201":
+          description: Создан
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /users/refresh:
+    post:
+      operationId: RefreshToken
+      summary: Refresh token
+      description: Обновление JWT токена
+      tags: ["Auth"]
+      responses:
+        "200":
+          description: Access and refresh token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TokenResponse"
 components:
   schemas:
     ResponseError:
       type: object
-      description: Error
+      description: HTTP Error
       required:
         - http_code
         - http_message
       properties:
         http_code:
           type: integer
-          description: "HTTP code"
+          description: HTTP code
           example: 200
         http_message:
           type: string
-          description: "Error message"
-          example: "Not Found"
+          description: Error message
+          example: Entity not found
         more_information:
           type: string
-          description: "Additional message"
-          example: "Object id=0 not found"
-      additionalProperties: false
+          description: Additional message
+          example: Object not found
+    Token:
+      type: object
+      description: JWT токен
+      required:
+        - sub
+        - type
+        - scope
+        - exp
+        - iat
+      properties:
+        sub:
+          type: string
+          description: Идентификатор пользователя
+          example: 1
+        type:
+          type: string
+          description: Тип токена
+          example: ["access", "refresh"]
+        exp:
+          type: integer
+          description: Время истечения
+          example: 1672531200
+        iat:
+          type: integer
+          description: Время создания
+          example: 1672531200
+        scope:
+          type: string
+          description: Роли пользователя
+          example: admin
+    TokenResponse:
+      type: object
+      description: Ответ с JWT токеном
+      required:
+        - access_token
+        - refresh_token
+      properties:
+        access_token:
+          $ref: "#/components/schemas/Token"
+        refresh_token:
+          $ref: "#/components/schemas/Token"
+    User:
+      type: object
+      description: Пользователь
+      required: [ "id", "email"]
+      properties:
+        id:
+          type: integer
+          description: Идентификатор пользователя
+          example: 1
+        email:
+          type: string
+          description: Электронная почта пользователя
+          example: example@mail.ru
+          format: email
+        firstname:
+          type: string
+          description: Имя
+          example: Иван
+        lastname:
+          type: string
+          description: Фамилия
+          example: Иванов
+        middlename:
+          type: string
+          description: Отчество
+          example: Иванович
   responses:
+    BadRequest:
+      description: Bad Request
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ResponseError"
     Forbidden:
-      description: "403 Access Forbidden"
+      description: Access Forbidden
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/ResponseError'
+            $ref: "#/components/schemas/ResponseError"
+    Conflict:
+      description: Conflict
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ResponseError"
     NotFound:
-      description: "404 Not found"
+      description: Entity not found
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/ResponseError'
-    Success:
-      description: "200 Success"
+            $ref: "#/components/schemas/ResponseError"
+  requestBodies:
+    AuthRequest:
+      required: true
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/ResponseError'
-
+            type: object
+            description: Данные для авторизации пользователя
+            required:
+              - email
+              - password
+            properties:
+              email:
+                type: string
+                description: Электронная почта пользователя
+                format: email
+              password:
+                type: string
+                description: Пароль
+                format: password
+    SignUpRequest:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            description: Данные для регистрации пользователя
+            required: [ "email", "password" ]
+            properties:
+              email:
+                type: string
+                description: Электронная почта пользователя
+                example: example@mail.ru
+                format: email
+              password:
+                type: string
+                description: Пароль
+                example: qwerty123
+                format: password
+              firstname:
+                type: string
+                description: Имя
+                example: Иван
+              lastname:
+                type: string
+                description: Фамилия
+                example: Иванов
+              middlename:
+                type: string
+                description: Отчество
+                example: Иванович
+tags:
+  - name: Auth
+    description: Управление пользователями

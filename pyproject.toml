@@ -18,6 +18,7 @@ dependencies = [
     "argon2-cffi>=25.1.0",
     "structlog>=25.5.0",
     "pyjwt>=2.12.1",
+    "cryptography>=46.0.6",
 ]
 
 [dependency-groups]
