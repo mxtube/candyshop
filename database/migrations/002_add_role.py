@@ -1,15 +1,14 @@
-"""roles
+"""add role
 
 Revision ID: 002
 Revises: 001
-Create Date: 2026-03-25 22:16:36.449001
 
 """
 
 from typing import Sequence, Union
 
-from alembic import op
 import sqlalchemy as sa
+from alembic import op
 
 revision: str = '002'
 down_revision: Union[str, Sequence[str], None] = '001'

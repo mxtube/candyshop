@@ -1,15 +1,14 @@
-"""users
+"""add users
 
 Revision ID: 001
 Revises: 000
-Create Date: 2026-03-25 21:42:14.109693
 
 """
 
 from typing import Sequence, Union
 
-from alembic import op
 import sqlalchemy as sa
+from alembic import op
 
 revision: str = '001'
 down_revision: Union[str, Sequence[str], None] = '000'
@@ -23,9 +22,9 @@ def upgrade() -> None:
         sa.Column('id', sa.Integer(), nullable=False),
         sa.Column('email', sa.String(), nullable=False),
         sa.Column('password', sa.String(), nullable=False),
-        sa.Column('first_name', sa.String(), nullable=True),
-        sa.Column('last_name', sa.String(), nullable=True),
-        sa.Column('middle_name', sa.String(), nullable=True),
+        sa.Column('firstname', sa.String(), nullable=True),
+        sa.Column('lastname', sa.String(), nullable=True),
+        sa.Column('middlename', sa.String(), nullable=True),
         sa.Column('photo', sa.String(), nullable=True),
         sa.PrimaryKeyConstraint('id'),
         sa.UniqueConstraint('email'),

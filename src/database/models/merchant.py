@@ -1,4 +1,6 @@
-from sqlalchemy import Column, Integer, String
+from sqlalchemy import Integer, String
+from sqlalchemy.orm import Mapped, mapped_column
+
 from database.helper import Base
 
 
@@ -6,7 +8,7 @@ class Merchant(Base):
 
     __tablename__ = 'merchant'
 
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    name = Column(String, nullable=False, unique=True)
-    address = Column(String, nullable=True)
-    delivery_time = Column(Integer, nullable=False)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    name: Mapped[str] = mapped_column(String, nullable=False, unique=True)
+    address: Mapped[str] = mapped_column(String, nullable=True)
+    delivery_time: Mapped[int] = mapped_column(Integer, nullable=False)

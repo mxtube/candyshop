@@ -35,7 +35,7 @@ class _Database:
         """Создает AsyncEngine и фабрику асинхронных сессий."""
         if self._engine is None:
             self._engine = create_async_engine(
-                settings.postgres_dsn,
+                str(settings.postgres_dsn),
                 echo=settings.DB_ECHO,
             )
             self._session_maker = async_sessionmaker(
@@ -99,3 +99,6 @@ async def get_db_session() -> AsyncGenerator[AsyncSession, Any]:
     async with engine_context:
         async with db.session() as session:
             yield session
+
+
+db_session_context = asynccontextmanager(get_db_session)

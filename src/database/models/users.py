@@ -1,5 +1,5 @@
-from sqlalchemy import Column, Integer, String, ForeignKey
-from sqlalchemy.orm import relationship
+from sqlalchemy import ForeignKey, Integer, String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.helper import Base
 
@@ -8,13 +8,13 @@ class Users(Base):
 
     __tablename__ = 'users'
 
-    id = Column(Integer, primary_key=True)
-    email = Column(String, nullable=False, unique=True)
-    password = Column(String, nullable=False)
-    role_id = Column(Integer, ForeignKey('roles.id'), nullable=False)
-    first_name = Column(String, nullable=True)
-    last_name = Column(String, nullable=True)
-    middle_name = Column(String, nullable=True)
-    photo = Column(String, nullable=True)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    email: Mapped[str] = mapped_column(String, nullable=False, unique=True)
+    password: Mapped[str] = mapped_column(String, nullable=False)
+    role_id: Mapped[int] = mapped_column(ForeignKey('roles.id'), nullable=False)
+    firstname: Mapped[str | None] = mapped_column(String, nullable=True)
+    lastname: Mapped[str | None] = mapped_column(String, nullable=True)
+    middlename: Mapped[str | None] = mapped_column(String, nullable=True)
+    photo: Mapped[str | None] = mapped_column(String, nullable=True)
 
-    role = relationship('Role', back_populates='users')
+    role: Mapped['Role'] = relationship(back_populates='users')  # noqa: F821
