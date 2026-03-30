@@ -4,7 +4,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class AppSettings(BaseSettings):
 
-    model_config = SettingsConfigDict(env_file=['.env', '.pg.env'], env_file_encoding='utf-8', env_prefix='')
+    model_config = SettingsConfigDict(env_file='.env', env_file_encoding='utf-8', env_prefix='')
 
     # APP
     APP_NAME: str = 'candyshop'

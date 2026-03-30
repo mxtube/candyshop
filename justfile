@@ -7,9 +7,9 @@ compose_test := "docker compose -f docker-compose.yaml -f docker-compose-test.ya
 default:
     just --list
 
-db service="db":
+services *args:
     just clean
-    {{ compose }} up {{ service }}
+    {{ compose }} up {{ args }}
 
 compose:
     @echo 'Compose Runner'
@@ -19,9 +19,9 @@ compose:
 clean:
     {{ compose }} down -v --remove-orphans
 
-test *args:
-    {{compose_test}} run --rm tests pytest -vv -s /code/app/tests {{args}}
+tests *args:
+    {{compose_test}} run --rm tests pytest /code/app/tests {{args}}
 
-schema:
+schemas:
     @echo 'Generate pydantic schemas from openapi'
     datamodel-codegen

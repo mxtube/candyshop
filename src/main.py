@@ -1,13 +1,17 @@
 import http
 from contextlib import asynccontextmanager
 
+import structlog
 from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from api.v1.user import router as user_router
 from common.http_errors import ServiceError
 from config import settings
 from database.helper import db
+
+log = structlog.getLogger()
 
 
 def make_http_exception_response(status_code: int, more_information: str = '') -> JSONResponse:
@@ -45,3 +49,10 @@ app.include_router(user_router, prefix='/api/v1/users')
 async def service_error_exception_handler(request: Request, exc: ServiceError):
     """Универсальный handler для всех ошибок, наследуется от ServiceError."""
     return make_http_exception_response(status_code=exc.status_code, more_information=str(exc))
+
+
+@app.exception_handler(RequestValidationError)
+async def request_validation_exception_handler(request: Request, exc: RequestValidationError):
+    status_code = http.HTTPStatus.BAD_REQUEST
+    await log.aexception('Request validation error', http_code=status_code, more_information=exc.errors())
+    return make_http_exception_response(status_code, 'Неправильный формат запроса')

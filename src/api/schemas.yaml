@@ -94,11 +94,11 @@ components:
         sub:
           type: string
           description: Идентификатор пользователя
-          example: 1
+          example: "550e8400-e29b-41d4-a716-446655440000"
         type:
           type: string
           description: Тип токена
-          example: ["access", "refresh"]
+          example: "access"
         exp:
           type: integer
           description: Время истечения
@@ -108,9 +108,11 @@ components:
           description: Время создания
           example: 1672531200
         scope:
-          type: string
+          type: array
           description: Роли пользователя
-          example: admin
+          example: ["admin"]
+          items:
+            type: string
     TokenResponse:
       type: object
       description: Ответ с JWT токеном
@@ -119,18 +121,19 @@ components:
         - refresh_token
       properties:
         access_token:
-          $ref: "#/components/schemas/Token"
+          type: string
         refresh_token:
-          $ref: "#/components/schemas/Token"
+          type: string
     User:
       type: object
       description: Пользователь
       required: [ "id", "email"]
       properties:
         id:
-          type: integer
+          type: string
+          format: uuid
           description: Идентификатор пользователя
-          example: 1
+          example: "550e8400-e29b-41d4-a716-446655440000"
         email:
           type: string
           description: Электронная почта пользователя

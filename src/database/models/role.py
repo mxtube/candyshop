@@ -12,4 +12,4 @@ class Role(Base):
     code: Mapped[str] = mapped_column(String, unique=True, nullable=False)
     name: Mapped[str] = mapped_column(String, nullable=False)
 
-    users: Mapped['Users'] = relationship(back_populates='role')  # noqa: F821
+    users: Mapped[list['Users']] = relationship(back_populates='role')  # noqa: F821

@@ -4,7 +4,7 @@ services:
     container_name: database
     image: postgres:16-alpine
     env_file:
-      - .pg.env
+      - .env
     ports:
       - ${POSTGRES_PORT:-5432}:5432
     restart: unless-stopped
@@ -25,7 +25,6 @@ services:
       db:
         condition: service_healthy
     env_file:
-      - .pg.env
       - .env
 
   app:

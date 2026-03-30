@@ -11,4 +11,5 @@ services:
     entrypoint: []
     env_file:
       - .env
-      - .pg.env
+    volumes:
+      - ./src:/code/app
