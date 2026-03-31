@@ -1,0 +1,15 @@
+services:
+
+  tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: test
+    depends_on:
+      migrations:
+        condition: service_completed_successfully
+    entrypoint: []
+    env_file:
+      - .env
+    volumes:
+      - ./src:/code/app
